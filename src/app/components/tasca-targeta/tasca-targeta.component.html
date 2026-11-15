@@ -7,5 +7,5 @@
 >
   <span class="targeta__titol">{{ tasca.titol }}</span>
   <app-categoria-etiqueta [categoria]="tasca.categoria" [prioritaria]="!!tasca.prioritaria" />
-  <span class="targeta__data">Data límit: {{ tasca.dataLimit | date: 'dd/MM/yyyy' }}</span>
+  <span class="targeta__data">Data límit: {{ tasca.dataLimit ? (tasca.dataLimit | date: 'dd/MM/yyyy') : 'sense data' }}</span>
 </button>

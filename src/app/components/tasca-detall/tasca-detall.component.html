@@ -4,8 +4,10 @@
     <app-categoria-etiqueta [categoria]="tasca.categoria" [prioritaria]="!!tasca.prioritaria" />
     <p>{{ tasca.descripcio }}</p>
     <dl>
+      <dt>Estat</dt>
+      <dd>{{ tasca.estat }}</dd>
       <dt>Data límit</dt>
-      <dd>{{ tasca.dataLimit | date: 'EEEE, dd/MM/yyyy' }}</dd>
+      <dd>{{ tasca.dataLimit ? (tasca.dataLimit | date: 'EEEE, dd/MM/yyyy') : 'Sense data' }}</dd>
       <dt>Hores estimades</dt>
       <dd>{{ tasca.horesEstimades | number: '1.0-1' }} h</dd>
       <dt>Identificador</dt>

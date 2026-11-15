@@ -10,7 +10,7 @@ import { TascaTargeta } from '../tasca-targeta/tasca-targeta.component';
 })
 export class TascaLlista {
   @Input({ required: true }) tasques: Tasca[] = [];
-  @Input() idSeleccionada: number | null = null;
+  @Input() idSeleccionada: string | null = null;
   @Output() seleccionar = new EventEmitter<Tasca>();
 
   onSeleccionar(tasca: Tasca): void {
