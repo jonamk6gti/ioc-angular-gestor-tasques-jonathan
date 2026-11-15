@@ -1,26 +1,34 @@
-<form class="filtres" #filtresForm="ngForm" (ngSubmit)="onAplicar()" novalidate>
+<form class="filtres" [formGroup]="form" (ngSubmit)="cercar()" role="search" novalidate>
   <div class="camp">
     <label for="filtre-text">Text de cerca</label>
     <input
       id="filtre-text"
-      name="text"
-      type="text"
-      [(ngModel)]="text"
-      #textModel="ngModel"
-      required
-      [minlength]="longitudMinima"
-      aria-describedby="filtre-text-ajuda"
-      [attr.aria-invalid]="textModel.invalid && (textModel.dirty || textModel.touched)"
+      type="search"
+      formControlName="text"
+      autocomplete="off"
+      aria-describedby="filtre-text-ajuda filtre-text-estat"
+      [attr.aria-invalid]="text.invalid && mostrarErrors"
     />
-    <small id="filtre-text-ajuda">Mínim {{ longitudMinima }} caràcters.</small>
-    @if (textModel.errors?.['minlength'] && (textModel.dirty || textModel.touched)) {
-      <p class="error" role="alert">El text de cerca ha de tenir com a mínim {{ longitudMinima }} caràcters.</p>
-    }
+    <small id="filtre-text-ajuda">Mínim {{ longitudMinima }} caràcters. Cerca al títol i a la descripció.</small>
+
+    <div id="filtre-text-estat">
+      @if (mostrarErrors && text.errors?.['minlength']) {
+        <p class="error" role="alert">El text de cerca ha de tenir com a mínim {{ longitudMinima }} caràcters.</p>
+      } @else if (mostrarErrors && text.errors?.['maxlength']) {
+        <p class="error" role="alert">El text de cerca no pot passar de {{ longitudMaxima }} caràcters.</p>
+      } @else if (text.pending) {
+        <p class="comprovant" role="status">Comprovant a l'API si hi ha resultats…</p>
+      } @else if (mostrarErrors && text.errors?.['senseResultats']) {
+        <p class="error" role="alert">No hi ha cap tasca a l'API que contingui "{{ text.errors?.['senseResultats'].text }}".</p>
+      } @else if (mostrarErrors && text.valid && text.value.trim()) {
+        <p class="correcte" role="status">✓ Hi ha tasques que contenen "{{ text.value.trim() }}".</p>
+      }
+    </div>
   </div>
 
   <div class="camp">
     <label for="filtre-categoria">Categoria</label>
-    <select id="filtre-categoria" name="categoria" [(ngModel)]="categoria">
+    <select id="filtre-categoria" formControlName="categoria">
       <option value="">Totes les categories</option>
       @for (cat of categories; track cat) {
         <option [value]="cat">{{ cat }}</option>
@@ -29,7 +37,26 @@
   </div>
 
   <div class="accions">
-    <button type="submit" class="boto boto--primari" [disabled]="filtresForm.invalid">Aplicar filtres</button>
-    <button type="button" class="boto" (click)="onRestablir(filtresForm)">Restablir filtres</button>
+    <button type="submit" class="boto boto--primari" [disabled]="form.invalid || form.pending">Cercar</button>
+    <button type="button" class="boto" (click)="netejar()">Netejar cerca</button>
+  </div>
+
+  <div class="historial">
+    <h3 id="historial-titol">Cerques recents</h3>
+    @if (historial.termes().length > 0) {
+      <ul class="historial__llista" aria-labelledby="historial-titol">
+        @for (terme of historial.termes(); track $index) {
+          <li>
+            <button type="button" class="historial__terme" (click)="recuperar(terme)"
+                    [attr.aria-label]="'Tornar a cercar ' + terme">
+              {{ terme }}
+            </button>
+          </li>
+        }
+      </ul>
+      <button type="button" class="historial__esborrar" (click)="historial.esborrar()">Esborrar historial</button>
+    } @else {
+      <p class="historial__buit">Encara no hi ha cerques desades. Prem Cercar per guardar-ne una.</p>
+    }
   </div>
 </form>

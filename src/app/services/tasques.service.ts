@@ -62,6 +62,12 @@ export class TasquesService {
     return this.http.get<TascaApi[]>(this.url).pipe(map(adaptarTasques));
   }
 
+  // Per al validador asíncron: quantes tasques de l'API contenen aquest text.
+  // No toca l'estat de la llista, només respon amb un número.
+  comptarResultats(text: string): Observable<number> {
+    return this.obtenirTasques().pipe(map((tasques) => filtrarTasques(tasques, { text, categoria: '' }).length));
+  }
+
   // Llança una cerca nova i me la guardo per si s'ha de reintentar.
   cercar(filtres: FiltresTasca): void {
     this.ultimsFiltres = { ...filtres };
