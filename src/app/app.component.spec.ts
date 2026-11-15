@@ -1,10 +1,14 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { App } from './app.component';
 
 describe('App', () => {
   beforeEach(async () => {
+    // HttpClient de proves: així els tests no depenen de tenir json-server engegat.
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     })
       .compileComponents();
   });

@@ -1,0 +1,82 @@
+<details class="nova">
+  <summary>Afegir una tasca nova</summary>
+
+  <form class="nova__form" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+    <div class="camp">
+      <label for="nova-titol">Títol</label>
+      <input id="nova-titol" type="text" formControlName="titol"
+             aria-describedby="nova-titol-error" [attr.aria-invalid]="mostrarError('titol')" />
+      @if (mostrarError('titol')) {
+        <p id="nova-titol-error" class="error" role="alert">
+          @if (form.controls.titol.errors?.['required']) {
+            El títol és obligatori.
+          } @else {
+            El títol ha de tenir entre 3 i 80 caràcters.
+          }
+        </p>
+      }
+    </div>
+
+    <div class="camp">
+      <label for="nova-categoria">Categoria</label>
+      <select id="nova-categoria" formControlName="categoria" [attr.aria-invalid]="mostrarError('categoria')">
+        <option value="">Tria una categoria</option>
+        @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat }}</option>
+        }
+      </select>
+      @if (mostrarError('categoria')) {
+        <p class="error" role="alert">Has de triar una categoria.</p>
+      }
+    </div>
+
+    <div class="camp">
+      <label for="nova-data">Data límit</label>
+      <input id="nova-data" type="date" formControlName="dataLimit" [attr.aria-invalid]="mostrarError('dataLimit')" />
+      @if (mostrarError('dataLimit')) {
+        <p class="error" role="alert">Posa una data límit.</p>
+      }
+    </div>
+
+    <div class="camp">
+      <label for="nova-hores">Hores estimades</label>
+      <input id="nova-hores" type="number" step="0.5" min="0.5" max="100" formControlName="horesEstimades"
+             [attr.aria-invalid]="mostrarError('horesEstimades')" />
+      @if (mostrarError('horesEstimades')) {
+        <p class="error" role="alert">Les hores han d'estar entre 0,5 i 100.</p>
+      }
+    </div>
+
+    <div class="camp">
+      <label for="nova-estat">Estat</label>
+      <select id="nova-estat" formControlName="estat">
+        @for (estat of estats; track estat) {
+          <option [value]="estat">{{ estat }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="camp camp--ample">
+      <label for="nova-descripcio">Descripció (opcional)</label>
+      <textarea id="nova-descripcio" rows="2" formControlName="descripcio"></textarea>
+    </div>
+
+    <div class="camp camp--check">
+      <input id="nova-prioritaria" type="checkbox" formControlName="prioritaria" />
+      <label for="nova-prioritaria">És prioritària</label>
+    </div>
+
+    <div class="accions">
+      <button type="submit" class="boto boto--primari" [disabled]="enviant()">
+        {{ enviant() ? 'Desant…' : 'Crear tasca' }}
+      </button>
+    </div>
+  </form>
+
+  @if (missatgeOk(); as missatge) {
+    <p class="avis avis--ok" role="status">{{ missatge }}</p>
+  }
+  @if (missatgeError(); as missatge) {
+    <p class="avis avis--error" role="alert">{{ missatge }}</p>
+  }
+</details>

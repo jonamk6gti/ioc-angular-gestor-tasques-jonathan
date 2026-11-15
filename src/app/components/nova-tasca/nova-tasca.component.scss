@@ -1,0 +1,45 @@
+.nova {
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+
+  summary {
+    font-weight: bold;
+    color: #004080;
+    cursor: pointer;
+  }
+}
+
+.nova__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.camp--ample {
+  flex-basis: 100%;
+}
+
+.camp--check {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.avis {
+  margin: 1rem 0 0;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+}
+
+.avis--ok {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.avis--error {
+  background: #fee2e2;
+  color: #7f1d1d;
+}

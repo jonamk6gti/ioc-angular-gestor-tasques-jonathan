@@ -44,7 +44,7 @@ function numeroSegur(valor: number | string | undefined | null): number {
 }
 
 // L'API dona "2026-11-05". Ho passo a Date (hora local) o null si no és vàlida.
-function dataSegura(valor: string | undefined | null): Date | null {
+export function dataSegura(valor: string | undefined | null): Date | null {
   const coincidencia = /^(\d{4})-(\d{2})-(\d{2})/.exec((valor ?? '').trim());
   if (!coincidencia) {
     return null;

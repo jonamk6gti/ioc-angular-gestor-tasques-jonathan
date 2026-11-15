@@ -16,7 +16,67 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
 [tabindex]:focus-visible {
   outline: 3px solid #f59e0b;
   outline-offset: 2px;
+}
+
+/* Estils de formulari que comparteixen el filtre i el formulari de tasca nova */
+.camp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1 1 220px;
+
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    padding: 0.5rem;
+    font: inherit;
+    border: 1px solid #888;
+    border-radius: 4px;
+  }
+
+  [aria-invalid='true'] {
+    border-color: #b91c1c;
+  }
+
+  small {
+    color: #555;
+  }
+}
+
+.error {
+  margin: 0;
+  color: #b91c1c;
+  font-weight: bold;
+}
+
+.accions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-self: flex-end;
+}
+
+.boto {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  border: 1px solid #004080;
+  border-radius: 4px;
+  background: #fff;
+  color: #004080;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.boto--primari {
+  background: #004080;
+  color: #fff;
 }
