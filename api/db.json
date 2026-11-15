@@ -1,0 +1,115 @@
+{
+  "tasques": [
+    {
+      "id": "1",
+      "title": "  Llegir la unitat 3 d'Angular  ",
+      "description": "Repassar els apartats de HttpClient, observables i formularis reactius.",
+      "category": "estudi",
+      "due_date": "2026-11-05",
+      "estimated_hours": "4",
+      "priority": true,
+      "status": "fet"
+    },
+    {
+      "id": "2",
+      "title": "Fer les activitats d'autoavaluació",
+      "description": "Completar els qüestionaris de la unitat 3 abans de començar l'EAC.",
+      "category": "Estudi",
+      "due_date": "2026-11-07",
+      "estimated_hours": 2,
+      "status": "FET"
+    },
+    {
+      "id": "3",
+      "title": "Configurar json-server",
+      "description": "Crear l'API local amb dades coherents i l'script npm run api.",
+      "category": "PRÀCTICA",
+      "due_date": "2026-11-09",
+      "estimated_hours": "1.5",
+      "priority": false,
+      "status": "en curs"
+    },
+    {
+      "id": "4",
+      "title": "Crear models i adaptador",
+      "description": "   ",
+      "category": "practica",
+      "due_date": "2026-11-11",
+      "estimated_hours": 3,
+      "priority": true,
+      "status": "pendent"
+    },
+    {
+      "id": "5",
+      "title": "Servei HTTP amb switchMap",
+      "description": "Implementar GET, POST, estats de càrrega i error i reintent.",
+      "category": "Pràctica",
+      "due_date": "2026-11-14",
+      "estimated_hours": "3",
+      "status": "pendent"
+    },
+    {
+      "id": "6",
+      "title": "Formulari reactiu de cerca",
+      "description": "Validacions síncrones i asíncrones, debounce i historial a localStorage.",
+      "category": " pràctica ",
+      "due_date": "2026-11-17",
+      "estimated_hours": "dues",
+      "status": "Pendent"
+    },
+    {
+      "id": "7",
+      "title": "Lliurar l'EAC3",
+      "description": "Pujar el document ODT amb les captures i publicar la branca ra3-serveis.",
+      "category": "lliurament",
+      "due_date": "2026-11-24",
+      "estimated_hours": 1,
+      "priority": true
+    },
+    {
+      "id": "8",
+      "title": "Tutoria amb el professorat",
+      "description": "Resoldre dubtes sobre RxJS i la gestió d'errors HTTP.",
+      "category": "REUNIO",
+      "due_date": "2026-11-12",
+      "estimated_hours": 1,
+      "status": "pendent"
+    },
+    {
+      "id": "9",
+      "title": "Anar al gimnàs",
+      "description": "Sessió d'entrenament per desconnectar després d'estudiar.",
+      "category": "personal",
+      "due_date": "2026-11-10",
+      "estimated_hours": "1,5",
+      "status": "fet"
+    },
+    {
+      "id": "10",
+      "title": "Reunió de l'equip de treball",
+      "description": "Posar en comú l'estat del projecte i repartir les tasques pendents.",
+      "category": "Reunió",
+      "due_date": "2026-11-19",
+      "estimated_hours": 1,
+      "status": "pendent"
+    },
+    {
+      "id": "11",
+      "title": "Actualitzar el README i docs",
+      "description": "Documentar versions, comandes, branca, API, serveis i formularis.",
+      "category": "Lliurament",
+      "due_date": "2026-11-22",
+      "estimated_hours": 0.5,
+      "status": "pendent"
+    },
+    {
+      "id": "12",
+      "title": "Preparar la PAF",
+      "description": "Fer un resum dels continguts de les unitats 1, 2 i 3 per a la prova final.",
+      "category": "Estudi",
+      "due_date": "2026-12-15",
+      "estimated_hours": 6,
+      "status": "pendent"
+    }
+  ]
+}
