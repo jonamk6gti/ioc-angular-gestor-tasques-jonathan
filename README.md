@@ -105,18 +105,20 @@ Resultat de `ng build` (configuració de producció):
 
 | Chunk inicial | Mida | Transferència estimada |
 |---|---|---|
-| main | 223.96 kB | 54.50 kB |
+| main | 223.96 kB | 54.52 kB |
 | chunk compartit (Angular i CDK) | 199.61 kB | 58.12 kB |
 | styles | 1.50 kB | 520 bytes |
-| **Total inicial** | **425.07 kB** | **113.14 kB** |
+| **Total inicial** | **425.07 kB** | **113.16 kB** |
 
 | Chunk lazy | Mida | Transferència estimada |
 |---|---|---|
-| nova-tasca-page | 6.41 kB | 2.35 kB |
-| estadistiques-page | 3.25 kB | 1.41 kB |
+| nova-tasca-page | 6.41 kB | 2.36 kB |
+| estadistiques-page | 3.25 kB | 1.40 kB |
 | grafic-categories-component (@defer) | 2.27 kB | 1.06 kB |
-| gestio-inici-page | 1.57 kB | 814 bytes |
+| gestio-inici-page | 1.57 kB | 813 bytes |
 | gestio-routes | 321 bytes | 321 bytes |
+
+La mida en brut no canvia, però la de transferència estimada pot variar uns bytes d'un build a l'altre, perquè els noms dels fitxers porten un hash diferent.
 
 El total inicial queda per sota del pressupost de 500 kB que hi ha a `angular.json`. Abans de posar el scroll virtual era de 372 kB. La diferència és el mòdul de scrolling del CDK, que va al bundle inicial perquè el catàleg és la primera pantalla.
 
