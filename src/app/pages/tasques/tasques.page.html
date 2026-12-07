@@ -1,0 +1,37 @@
+<div class="pagina">
+  <app-filtres-tasques
+    [categories]="categories"
+    (aplicar)="aplicarFiltres($event)"
+    (restablir)="restablirFiltres()"
+  />
+
+  <app-nova-tasca [categories]="categories" (creada)="seleccionarTasca($event)" />
+
+  @if (servei.error(); as error) {
+    <div class="banner-error" role="alert">
+      <p>{{ error }}</p>
+      <button type="button" class="boto" (click)="servei.reintentar()">Reintentar</button>
+    </div>
+  }
+
+  <div class="layout">
+    <section class="layout__llista" aria-labelledby="llista-titol">
+      <h2 id="llista-titol">Llistat de tasques</h2>
+      @if (servei.carregant()) {
+        <p class="carregant" role="status" aria-live="polite">Carregant tasques…</p>
+      } @else if (!servei.error()) {
+        <app-tasca-llista
+          [tasques]="servei.tasques()"
+          [idSeleccionada]="tascaSeleccionada()?.id ?? null"
+          (seleccionar)="seleccionarTasca($event)"
+        />
+      } @else {
+        <p>No hi ha tasques per mostrar fins que l'API torni a respondre.</p>
+      }
+    </section>
+
+    <aside class="layout__detall">
+      <app-tasca-detall [tasca]="tascaSeleccionada()" />
+    </aside>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+.xifres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.xifra {
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #ccd;
+  border-top: 4px solid #004080;
+  border-radius: 4px;
+}
+
+.xifra__valor {
+  display: block;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #004080;
+}

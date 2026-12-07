@@ -1,0 +1,29 @@
+.fil__llista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.fil__molla {
+  display: flex;
+  gap: 0.25rem;
+
+  // Separador entre molles (decoratiu, no el llegeixen els lectors de pantalla).
+  & + &::before {
+    content: '›' / '';
+    color: #666;
+  }
+
+  a {
+    color: #004080;
+  }
+
+  [aria-current='page'] {
+    font-weight: bold;
+  }
+}

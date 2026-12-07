@@ -1,0 +1,23 @@
+<section aria-labelledby="estadistiques-titol">
+  <h2 id="estadistiques-titol">Estadístiques</h2>
+
+  @switch (carrega().estat) {
+    @case ('carregant') {
+      <p class="carregant" role="status">Carregant estadístiques…</p>
+    }
+    @case ('error') {
+      <div class="banner-error" role="alert">
+        <p>No s'han pogut carregar les tasques. Comprova que npm run api està en marxa.</p>
+      </div>
+    }
+    @default {
+      <ul class="xifres">
+        <li class="xifra"><span class="xifra__valor">{{ total() }}</span> tasques en total</li>
+        <li class="xifra"><span class="xifra__valor">{{ fetes() }}</span> fetes</li>
+        <li class="xifra"><span class="xifra__valor">{{ pendents() }}</span> pendents o en curs</li>
+        <li class="xifra"><span class="xifra__valor">{{ prioritaries() }}</span> prioritàries per fer</li>
+        <li class="xifra"><span class="xifra__valor">{{ hores() | number: '1.0-1' }}</span> hores estimades</li>
+      </ul>
+    }
+  }
+</section>

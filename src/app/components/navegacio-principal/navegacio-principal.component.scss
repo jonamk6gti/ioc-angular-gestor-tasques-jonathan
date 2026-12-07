@@ -1,0 +1,35 @@
+.menu {
+  background: #004080;
+}
+
+.menu__llista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  list-style: none;
+}
+
+.menu__enllac {
+  display: block;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  // Ruta activa: fons blanc i subratllat perquè no depengui només del color.
+  &.actiu {
+    background: #fff;
+    color: #004080;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}

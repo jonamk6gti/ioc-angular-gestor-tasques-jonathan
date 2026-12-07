@@ -1,0 +1,13 @@
+<nav class="fil" aria-label="Fil d'Ariadna">
+  <ol class="fil__llista">
+    @for (molla of molles(); track molla.url; let ultima = $last) {
+      <li class="fil__molla">
+        @if (ultima) {
+          <span aria-current="page">{{ molla.etiqueta }}</span>
+        } @else {
+          <a [routerLink]="molla.url">{{ molla.etiqueta }}</a>
+        }
+      </li>
+    }
+  </ol>
+</nav>

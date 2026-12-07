@@ -1,0 +1,14 @@
+<nav class="menu" aria-label="Navegació principal">
+  <ul class="menu__llista">
+    @for (destinacio of destinacions; track destinacio.ruta) {
+      <li>
+        <a
+          class="menu__enllac"
+          [routerLink]="destinacio.ruta"
+          routerLinkActive="actiu"
+          ariaCurrentWhenActive="page"
+        >{{ destinacio.text }}</a>
+      </li>
+    }
+  </ul>
+</nav>
