@@ -3,6 +3,14 @@
 <header class="capcalera">
   <h1>{{ appName }}</h1>
   <p>Autor: Jonathan | Aplicació per gestionar les tasques diàries del curs d'Angular.</p>
+  <p class="sessio" role="status">
+    @if (auth.usuari(); as usuari) {
+      Sessió iniciada: <strong>{{ usuari.nom }}</strong>
+      <button type="button" class="sessio__boto" (click)="sortir()">Tancar sessió</button>
+    } @else {
+      No has iniciat sessió. <a routerLink="/login">Entrar</a>
+    }
+  </p>
 </header>
 
 <app-navegacio-principal />

@@ -1,0 +1,19 @@
+<section aria-labelledby="gestio-titol">
+  <h2 id="gestio-titol">Gestió de tasques</h2>
+  <p>Hola, {{ auth.usuari()?.nom }}. Aquesta és la zona privada de l'app: només s'hi pot entrar amb sessió iniciada.</p>
+
+  <ul class="opcions">
+    <li>
+      <a class="opcio" routerLink="nova">
+        <span class="opcio__titol">Crear una tasca nova</span>
+        <span>Omple el formulari i la tasca es desa a l'API amb un POST.</span>
+      </a>
+    </li>
+    <li>
+      <a class="opcio" routerLink="/estadistiques">
+        <span class="opcio__titol">Veure les estadístiques</span>
+        <span>Quantes tasques hi ha, quantes estan fetes i com es reparteixen.</span>
+      </a>
+    </li>
+  </ul>
+</section>

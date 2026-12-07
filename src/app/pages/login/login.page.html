@@ -1,0 +1,47 @@
+<section class="login" aria-labelledby="login-titol">
+  <h2 id="login-titol">Accés</h2>
+
+  @if (auth.usuari(); as usuari) {
+    <p class="avis avis--ok" role="status">Has iniciat sessió com a <strong>{{ usuari.nom }}</strong> ({{ usuari.usuari }}).</p>
+    <div class="accions">
+      <a class="boto boto--primari" routerLink="/gestio">Anar a la gestió</a>
+      <button type="button" class="boto" (click)="sortir()">Tancar sessió</button>
+    </div>
+  } @else {
+    @if (returnUrl(); as url) {
+      <p class="avis avis--info" role="status">
+        Per entrar a <code>{{ url }}</code> has d'iniciar sessió.
+      </p>
+    }
+
+    <form class="login__form" [formGroup]="form" (ngSubmit)="entrar()" novalidate>
+      <div class="camp">
+        <label for="login-usuari">Usuari</label>
+        <input id="login-usuari" type="text" formControlName="usuari" autocomplete="username"
+               [attr.aria-invalid]="mostrarError('usuari')" />
+        @if (mostrarError('usuari')) {
+          <p class="error" role="alert">Escriu l'usuari.</p>
+        }
+      </div>
+
+      <div class="camp">
+        <label for="login-contrasenya">Contrasenya</label>
+        <input id="login-contrasenya" type="password" formControlName="contrasenya" autocomplete="current-password"
+               [attr.aria-invalid]="mostrarError('contrasenya')" />
+        @if (mostrarError('contrasenya')) {
+          <p class="error" role="alert">Escriu la contrasenya.</p>
+        }
+      </div>
+
+      @if (error(); as missatge) {
+        <p class="avis avis--error" role="alert">{{ missatge }}</p>
+      }
+
+      <button type="submit" class="boto boto--primari">Iniciar sessió</button>
+    </form>
+
+    <p class="pista">
+      Credencials de prova: usuari <code>{{ credencials.usuari }}</code> i contrasenya <code>{{ credencials.contrasenya }}</code>.
+    </p>
+  }
+</section>

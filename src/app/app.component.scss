@@ -28,3 +28,27 @@
   margin: 0 auto;
   padding: 1rem;
 }
+
+.sessio {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+
+  a {
+    color: #004080;
+  }
+}
+
+.sessio__boto {
+  padding: 0.2rem 0.6rem;
+  font: inherit;
+  border: 1px solid #004080;
+  border-radius: 4px;
+  background: #fff;
+  color: #004080;
+  cursor: pointer;
+}

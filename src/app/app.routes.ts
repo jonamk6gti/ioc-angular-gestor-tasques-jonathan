@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { TasquesPage } from './pages/tasques/tasques.page';
 import { TascaDetallPage } from './pages/tasca-detall/tasca-detall.page';
 import { LoginPage } from './pages/login/login.page';
+import { authGuard } from './guards/auth.guard';
 
 // Mapa de rutes de l'app.
 // - data.breadcrumb: el text que surt al fil d'Ariadna. Si porta ":id", es substitueix pel paràmetre.
@@ -34,9 +35,12 @@ export const routes: Routes = [
 
   { path: 'login', component: LoginPage, title: 'Accés | Gestor de Tasques IOC', data: { breadcrumb: 'Accés' } },
 
-  // Secció de gestió: va en un fitxer de rutes propi i es carrega lazy.
+  // Secció de gestió: va en un fitxer de rutes propi, es carrega lazy i està protegida.
+  // Faig servir canActivate (i no canMatch) perquè així el preloading la pot descarregar igualment;
+  // el codi es baixa, però sense sessió no s'hi entra.
   {
     path: 'gestio',
+    canActivate: [authGuard],
     loadChildren: () => import('./features/gestio/gestio.routes').then((m) => m.GESTIO_ROUTES),
     data: { breadcrumb: 'Gestió' },
   },

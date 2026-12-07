@@ -6,8 +6,6 @@
     (restablir)="restablirFiltres()"
   />
 
-  <app-nova-tasca [categories]="categories" (creada)="obrirTasca($event)" />
-
   @if (servei.error(); as error) {
     <div class="banner-error" role="alert">
       <p>{{ error }}</p>

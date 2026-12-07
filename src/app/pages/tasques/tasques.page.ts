@@ -6,14 +6,13 @@ import { CATEGORIES_TASCA, CategoriaTasca, FiltresTasca, Tasca } from '../../mod
 import { TasquesService } from '../../services/tasques.service';
 import { FiltresTasques } from '../../components/filtres-tasques/filtres-tasques.component';
 import { TascaLlista } from '../../components/tasca-llista/tasca-llista.component';
-import { NovaTasca } from '../../components/nova-tasca/nova-tasca.component';
 
 // Pàgina de cerca / catàleg (ruta /tasques).
 // La cerca viu a la URL: /tasques?q=angular&categoria=Estudi
 // Així, si recarrego, comparteixo l'enllaç o torno enrere, surten els mateixos resultats.
 @Component({
   selector: 'app-tasques-page',
-  imports: [FiltresTasques, TascaLlista, NovaTasca],
+  imports: [FiltresTasques, TascaLlista],
   templateUrl: './tasques.page.html',
   styleUrl: './tasques.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

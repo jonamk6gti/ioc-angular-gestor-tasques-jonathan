@@ -1,0 +1,33 @@
+.login {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #ccd;
+  border-radius: 6px;
+
+  h2 {
+    margin-top: 0;
+    color: #004080;
+  }
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  .camp {
+    flex: none;
+  }
+
+  .boto {
+    align-self: flex-start;
+  }
+}
+
+.pista {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  color: #555;
+}

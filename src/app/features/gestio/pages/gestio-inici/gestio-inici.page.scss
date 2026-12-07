@@ -1,0 +1,30 @@
+.opcions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.opcio {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #ccd;
+  border-left: 4px solid #004080;
+  border-radius: 4px;
+  color: #333;
+  text-decoration: none;
+
+  &:hover {
+    background: #f0f6fc;
+  }
+}
+
+.opcio__titol {
+  font-weight: bold;
+  color: #004080;
+}

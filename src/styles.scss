@@ -107,3 +107,30 @@ summary:focus-visible,
     font-weight: bold;
   }
 }
+
+.avis {
+  margin: 1rem 0 0;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+}
+
+.avis--ok {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.avis--error {
+  background: #fee2e2;
+  color: #7f1d1d;
+}
+
+.avis--info {
+  background: #e0ecf8;
+  color: #003060;
+}
+
+/* Quan un enllaç fa de botó */
+a.boto {
+  display: inline-block;
+  text-decoration: none;
+}

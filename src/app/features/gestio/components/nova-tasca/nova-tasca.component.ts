@@ -1,8 +1,8 @@
 import { Component, EventEmitter, Input, Output, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TasquesService } from '../../services/tasques.service';
-import { dataSegura } from '../../adapters/tasca.adapter';
-import { CategoriaTasca, ESTATS_TASCA, Tasca } from '../../models/tasca.model';
+import { TasquesService } from '../../../../services/tasques.service';
+import { dataSegura } from '../../../../adapters/tasca.adapter';
+import { CategoriaTasca, ESTATS_TASCA, Tasca } from '../../../../models/tasca.model';
 
 // Formulari per afegir una tasca. No fa cap petició pel seu compte:
 // li passa les dades al servei i ell s'encarrega del POST.
