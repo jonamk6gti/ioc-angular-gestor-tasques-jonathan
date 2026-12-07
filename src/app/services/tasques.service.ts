@@ -20,6 +20,10 @@ export class TasquesService {
   private readonly cerques$ = new Subject<FiltresTasca>();
   private ultimsFiltres: FiltresTasca = { text: '', categoria: '' };
 
+  // L'última cerca feta. El detall la fa servir per tornar al llistat amb els mateixos filtres.
+  private readonly _filtresActuals = signal<FiltresTasca>({ text: '', categoria: '' });
+  readonly filtresActuals = this._filtresActuals.asReadonly();
+
   private readonly _tasques = signal<Tasca[]>([]);
   private readonly _carregant = signal(false);
   private readonly _error = signal<string | null>(null);
@@ -62,6 +66,11 @@ export class TasquesService {
     return this.http.get<TascaApi[]>(this.url).pipe(map(adaptarTasques));
   }
 
+  // GET /tasques/:id, per a la pàgina de detall. Si no existeix, json-server torna un 404.
+  obtenirTasca(id: string): Observable<Tasca> {
+    return this.http.get<TascaApi>(`${this.url}/${encodeURIComponent(id)}`).pipe(map(adaptarTasca));
+  }
+
   // Per al validador asíncron: quantes tasques de l'API contenen aquest text.
   // No toca l'estat de la llista, només respon amb un número.
   comptarResultats(text: string): Observable<number> {
@@ -71,6 +80,7 @@ export class TasquesService {
   // Llança una cerca nova i me la guardo per si s'ha de reintentar.
   cercar(filtres: FiltresTasca): void {
     this.ultimsFiltres = { ...filtres };
+    this._filtresActuals.set(this.ultimsFiltres);
     this.cerques$.next(this.ultimsFiltres);
   }
 

@@ -1,0 +1,87 @@
+.tornar {
+  margin-top: 0;
+
+  a {
+    color: #004080;
+  }
+}
+
+.detall {
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #ccd;
+  border-radius: 6px;
+}
+
+.detall__capcalera h2 {
+  margin: 0 0 0.5rem;
+  color: #004080;
+}
+
+.pestanyes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 1rem 0 0;
+  border-bottom: 2px solid #004080;
+}
+
+.pestanya {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ccd;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  color: #004080;
+  text-decoration: none;
+
+  &--activa {
+    background: #004080;
+    color: #fff;
+    font-weight: bold;
+  }
+}
+
+.panell {
+  padding: 1rem 0;
+
+  dt {
+    font-weight: bold;
+  }
+
+  dd {
+    margin: 0 0 0.75rem;
+  }
+}
+
+.passos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pas {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ccd;
+  border-radius: 999px;
+  color: #555;
+
+  &--actual {
+    border-color: #004080;
+    background: #e0ecf8;
+    color: #004080;
+    font-weight: bold;
+  }
+}
+
+.pas__marca {
+  font-weight: normal;
+  font-size: 0.85rem;
+}
+
+.detall__navegacio {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}

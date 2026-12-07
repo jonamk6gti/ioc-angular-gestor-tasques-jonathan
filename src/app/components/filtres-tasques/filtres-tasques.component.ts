@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Observable, debounceTime, filter, map, startWith, switchMap, take } from 'rxjs';
@@ -16,8 +16,10 @@ import { DEBOUNCE_CERCA_MS, teResultatsValidator } from '../../validators/te-res
   styleUrl: './filtres-tasques.component.scss',
   templateUrl: './filtres-tasques.component.html',
 })
-export class FiltresTasques {
+export class FiltresTasques implements OnChanges {
   @Input({ required: true }) categories: CategoriaTasca[] = [];
+  // Els filtres que hi ha a la URL. Quan entro amb un enllaç o faig enrere, el formulari s'hi posa sol.
+  @Input() inicials: FiltresTasca = { text: '', categoria: '' };
   @Output() aplicar = new EventEmitter<FiltresTasca>();
   @Output() restablir = new EventEmitter<void>();
 
@@ -50,6 +52,21 @@ export class FiltresTasques {
         takeUntilDestroyed(),
       )
       .subscribe(() => this.enviar());
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!changes['inicials']) {
+      return;
+    }
+    const { text, categoria } = this.inicials;
+    // Primer marco aquests filtres com a "ja enviats", així quan el formulari canviï no tornarà a cercar.
+    this.ultimaEnviada = { text, categoria };
+    const actual = this.form.getRawValue();
+    // Si el formulari ja té aquests valors (perquè la URL ha canviat per culpa meva), no el toco
+    // i així no es mou el cursor mentre escric.
+    if (actual.text.trim() !== text || actual.categoria !== categoria) {
+      this.form.setValue({ text, categoria });
+    }
   }
 
   get text() {

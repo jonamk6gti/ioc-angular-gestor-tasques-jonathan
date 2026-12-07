@@ -1,44 +1,65 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
-import { CATEGORIES_TASCA, FiltresTasca, Tasca } from '../../models/tasca.model';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
+import { map } from 'rxjs';
+import { CATEGORIES_TASCA, CategoriaTasca, FiltresTasca, Tasca } from '../../models/tasca.model';
 import { TasquesService } from '../../services/tasques.service';
 import { FiltresTasques } from '../../components/filtres-tasques/filtres-tasques.component';
 import { TascaLlista } from '../../components/tasca-llista/tasca-llista.component';
-import { TascaDetall } from '../../components/tasca-detall/tasca-detall.component';
 import { NovaTasca } from '../../components/nova-tasca/nova-tasca.component';
 
-// Pàgina de cerca / catàleg de tasques (ruta /tasques).
-// És el que abans hi havia directament a l'App.
+// Pàgina de cerca / catàleg (ruta /tasques).
+// La cerca viu a la URL: /tasques?q=angular&categoria=Estudi
+// Així, si recarrego, comparteixo l'enllaç o torno enrere, surten els mateixos resultats.
 @Component({
   selector: 'app-tasques-page',
-  imports: [FiltresTasques, TascaLlista, TascaDetall, NovaTasca],
+  imports: [FiltresTasques, TascaLlista, NovaTasca],
   templateUrl: './tasques.page.html',
   styleUrl: './tasques.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TasquesPage implements OnInit {
+export class TasquesPage {
   readonly servei = inject(TasquesService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+
   readonly categories = CATEGORIES_TASCA;
 
-  private readonly idSeleccionat = signal<string | null>(null);
+  // Els filtres que hi ha ara mateix a la URL. Els passo al formulari perquè s'hi posi.
+  readonly filtresUrl = toSignal(this.route.queryParamMap.pipe(map(llegirFiltres)), {
+    initialValue: llegirFiltres(this.route.snapshot.queryParamMap),
+  });
 
-  // Si la tasca seleccionada desapareix de la llista (per un filtre), el detall es buida sol.
-  readonly tascaSeleccionada = computed(
-    () => this.servei.tasques().find((tasca) => tasca.id === this.idSeleccionat()) ?? null,
-  );
-
-  ngOnInit(): void {
-    this.servei.cercar({ text: '', categoria: '' });
+  constructor() {
+    // La URL mana: cada cop que canvien els queryParams, faig la cerca.
+    this.route.queryParamMap
+      .pipe(map(llegirFiltres), takeUntilDestroyed())
+      .subscribe((filtres) => this.servei.cercar(filtres));
   }
 
+  // El formulari no cerca directament: només canvia la URL i la cerca ve sola pel constructor.
   aplicarFiltres(filtres: FiltresTasca): void {
-    this.servei.cercar(filtres);
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { q: filtres.text || null, categoria: filtres.categoria || null },
+    });
   }
 
   restablirFiltres(): void {
-    this.servei.cercar({ text: '', categoria: '' });
+    this.router.navigate([], { relativeTo: this.route, queryParams: {} });
   }
 
-  seleccionarTasca(tasca: Tasca): void {
-    this.idSeleccionat.set(tasca.id);
+  // Navegació programàtica: en clicar una targeta vaig al detall, a la pestanya de resum.
+  obrirTasca(tasca: Tasca): void {
+    this.router.navigate(['/tasques', tasca.id], { queryParams: { tab: 'resum' } });
   }
+}
+
+// Llegeix ?q= i ?categoria=. Si la categoria de la URL no és cap de les meves, la ignoro.
+function llegirFiltres(params: ParamMap): FiltresTasca {
+  const categoria = params.get('categoria') ?? '';
+  return {
+    text: (params.get('q') ?? '').trim(),
+    categoria: CATEGORIES_TASCA.includes(categoria as CategoriaTasca) ? (categoria as CategoriaTasca) : '',
+  };
 }

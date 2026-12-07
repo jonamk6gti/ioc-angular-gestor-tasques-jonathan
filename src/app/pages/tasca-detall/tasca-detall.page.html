@@ -1,4 +1,85 @@
-<section aria-labelledby="detall-pagina-titol">
-  <h2 id="detall-pagina-titol">Tasca #{{ id() }}</h2>
-  <p><a routerLink="/tasques">← Tornar al llistat</a></p>
-</section>
+<p class="tornar">
+  <a routerLink="/tasques" [queryParams]="paramsCerca()">← Tornar al llistat</a>
+</p>
+
+@switch (carrega().estat) {
+  @case ('carregant') {
+    <p class="carregant" role="status">Carregant la tasca #{{ id() }}…</p>
+  }
+  @case ('no-trobada') {
+    <div class="banner-error" role="alert">
+      <p>No existeix cap tasca amb l'identificador #{{ id() }}.</p>
+      <a class="boto" routerLink="/tasques">Anar al llistat</a>
+    </div>
+  }
+  @case ('error') {
+    <div class="banner-error" role="alert">
+      <p>No s'ha pogut carregar la tasca. Comprova que npm run api està en marxa.</p>
+    </div>
+  }
+}
+
+@if (tasca(); as tasca) {
+  <article class="detall" aria-labelledby="detall-titol">
+    <header class="detall__capcalera">
+      <h2 id="detall-titol">{{ tasca.titol }}</h2>
+      <app-categoria-etiqueta [categoria]="tasca.categoria" [prioritaria]="tasca.prioritaria" />
+    </header>
+
+    <!-- Les pestanyes són enllaços: només canvien el ?tab= de la URL -->
+    <nav class="pestanyes" aria-label="Seccions del detall">
+      @for (p of pestanyes; track p.id) {
+        <a
+          class="pestanya"
+          [class.pestanya--activa]="p.id === pestanya()"
+          [routerLink]="[]"
+          [queryParams]="{ tab: p.id }"
+          queryParamsHandling="merge"
+          [attr.aria-current]="p.id === pestanya() ? 'page' : null"
+        >{{ p.text }}</a>
+      }
+    </nav>
+
+    <section class="panell" [attr.aria-label]="'Pestanya ' + pestanya()">
+      @switch (pestanya()) {
+        @case ('resum') {
+          <p>{{ tasca.descripcio }}</p>
+          <dl>
+            <dt>Categoria</dt>
+            <dd>{{ tasca.categoria }}</dd>
+            <dt>Identificador</dt>
+            <dd>#{{ tasca.id }}</dd>
+          </dl>
+        }
+        @case ('planificacio') {
+          <dl>
+            <dt>Data límit</dt>
+            <dd>{{ tasca.dataLimit ? (tasca.dataLimit | date: 'EEEE, dd/MM/yyyy') : 'Sense data' }}</dd>
+            <dt>Temps que queda</dt>
+            <dd>{{ tempsRestant() }}</dd>
+            <dt>Hores estimades</dt>
+            <dd>{{ tasca.horesEstimades | number: '1.0-1' }} h</dd>
+          </dl>
+        }
+        @case ('estat') {
+          <ol class="passos">
+            @for (estat of estats; track estat) {
+              <li class="pas" [class.pas--actual]="estat === tasca.estat">
+                {{ estat }}
+                @if (estat === tasca.estat) {
+                  <span class="pas__marca">(estat actual)</span>
+                }
+              </li>
+            }
+          </ol>
+          <p>{{ tasca.prioritaria ? 'És una tasca prioritària.' : 'No està marcada com a prioritària.' }}</p>
+        }
+      }
+    </section>
+
+    <div class="detall__navegacio">
+      <button type="button" class="boto" [disabled]="!anterior()" (click)="anarA(anterior()!)">← Anterior</button>
+      <button type="button" class="boto" [disabled]="!seguent()" (click)="anarA(seguent()!)">Següent →</button>
+    </div>
+  </article>
+}
