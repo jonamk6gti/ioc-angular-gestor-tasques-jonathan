@@ -1,0 +1,16 @@
+<figure class="grafic">
+  <figcaption>Tasques per categoria</figcaption>
+  <ul class="grafic__files">
+    @for (barra of barres(); track barra.categoria) {
+      <li class="grafic__fila">
+        <span class="grafic__nom">{{ barra.categoria }}</span>
+        <span class="grafic__pista" aria-hidden="true">
+          <span class="grafic__barra" [style.width.%]="barra.percent"></span>
+        </span>
+        <span class="grafic__dada">
+          {{ barra.total }} {{ barra.total === 1 ? 'tasca' : 'tasques' }} · {{ barra.fetes }} {{ barra.fetes === 1 ? 'feta' : 'fetes' }} · {{ barra.hores | number: '1.0-1' }} h
+        </span>
+      </li>
+    }
+  </ul>
+</figure>

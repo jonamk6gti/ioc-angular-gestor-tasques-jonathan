@@ -18,6 +18,21 @@
         <li class="xifra"><span class="xifra__valor">{{ prioritaries() }}</span> prioritàries per fer</li>
         <li class="xifra"><span class="xifra__valor">{{ hores() | number: '1.0-1' }}</span> hores estimades</li>
       </ul>
+
+      <!--
+        El gràfic no és el primer que mira l'usuari i al mòbil queda sota les xifres.
+        Amb @defer el seu codi va en un chunk a part: es baixa quan el navegador està lliure (prefetch on idle)
+        i es pinta quan el bloc entra a la pantalla (on viewport).
+      -->
+      @defer (on viewport; prefetch on idle) {
+        <app-grafic-categories [tasques]="tasques()" />
+      } @placeholder (minimum 300ms) {
+        <p class="grafic-espera">El gràfic per categories es carregarà quan hi arribis.</p>
+      } @loading (minimum 400ms) {
+        <p class="grafic-espera" role="status">Carregant el gràfic…</p>
+      } @error {
+        <p class="banner-error" role="alert">No s'ha pogut carregar el gràfic.</p>
+      }
     }
   }
 </section>

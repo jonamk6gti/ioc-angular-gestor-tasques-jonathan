@@ -1,19 +1,27 @@
 <p class="comptador" role="status" aria-live="polite">
-  {{ tasques.length }} {{ tasques.length === 1 ? 'tasca trobada' : 'tasques trobades' }}
+  {{ tasques().length }} {{ tasques().length === 1 ? 'tasca trobada' : 'tasques trobades' }}
 </p>
 
-@if (tasques.length > 0) {
-  <ul class="llista">
-    @for (tasca of tasques; track tasca.id) {
-      <li>
-        <app-tasca-targeta
-          [tasca]="tasca"
-          [seleccionada]="tasca.id === idSeleccionada"
-          (seleccionar)="onSeleccionar($event)"
-        />
-      </li>
-    }
-  </ul>
+@if (tasques().length > 0) {
+  <cdk-virtual-scroll-viewport
+    class="viewport"
+    role="list"
+    aria-label="Tasques"
+    [itemSize]="alcadaFila"
+    [style.height.px]="alcadaViewport()"
+  >
+    <!-- aria-setsize i aria-posinset: com que al DOM només hi ha unes quantes files,
+         així el lector de pantalla sap quantes n'hi ha en total -->
+    <div
+      *cdkVirtualFor="let tasca of tasques(); trackBy: perId; let i = index"
+      class="fila"
+      role="listitem"
+      [attr.aria-setsize]="tasques().length"
+      [attr.aria-posinset]="i + 1"
+    >
+      <app-tasca-targeta [tasca]="tasca" (seleccionar)="seleccionar.emit($event)" />
+    </div>
+  </cdk-virtual-scroll-viewport>
 } @else {
   <p class="sense-resultats">No s'ha trobat cap tasca amb aquests filtres.</p>
 }

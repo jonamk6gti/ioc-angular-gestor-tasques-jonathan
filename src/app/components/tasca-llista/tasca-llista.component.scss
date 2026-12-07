@@ -3,13 +3,17 @@
   font-weight: bold;
 }
 
-.llista {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.viewport {
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  background: #f4f6f8;
+}
+
+// La fila ha de fer exactament ALCADA_FILA (112 px), si no el CDK calcula malament el scroll.
+.fila {
+  box-sizing: border-box;
+  height: 112px;
+  padding: 6px 8px;
 }
 
 .sense-resultats {

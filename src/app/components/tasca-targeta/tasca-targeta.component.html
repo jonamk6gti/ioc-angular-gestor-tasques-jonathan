@@ -1,11 +1,7 @@
-<button
-  type="button"
-  class="targeta"
-  [class.targeta--seleccionada]="seleccionada"
-  [attr.aria-pressed]="seleccionada"
-  (click)="onSeleccionar()"
->
-  <span class="targeta__titol">{{ tasca.titol }}</span>
-  <app-categoria-etiqueta [categoria]="tasca.categoria" [prioritaria]="!!tasca.prioritaria" />
-  <span class="targeta__data">Data límit: {{ tasca.dataLimit ? (tasca.dataLimit | date: 'dd/MM/yyyy') : 'sense data' }}</span>
+<button type="button" class="targeta" (click)="seleccionar.emit(tasca())">
+  <span class="targeta__titol">{{ tasca().titol }}</span>
+  <app-categoria-etiqueta [categoria]="tasca().categoria" [prioritaria]="tasca().prioritaria" />
+  <span class="targeta__data">
+    Data límit: {{ tasca().dataLimit ? (tasca().dataLimit | date: 'dd/MM/yyyy') : 'sense data' }} · {{ tasca().estat }}
+  </span>
 </button>

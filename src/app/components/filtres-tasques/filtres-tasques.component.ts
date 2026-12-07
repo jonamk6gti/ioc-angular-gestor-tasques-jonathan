@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Observable, debounceTime, filter, map, startWith, switchMap, take } from 'rxjs';
@@ -15,6 +15,7 @@ import { DEBOUNCE_CERCA_MS, teResultatsValidator } from '../../validators/te-res
   selector: 'app-filtres-tasques',
   styleUrl: './filtres-tasques.component.scss',
   templateUrl: './filtres-tasques.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FiltresTasques implements OnChanges {
   @Input({ required: true }) categories: CategoriaTasca[] = [];

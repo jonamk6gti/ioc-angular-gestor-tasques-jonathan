@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TasquesService } from '../../../../services/tasques.service';
 import { dataSegura } from '../../../../adapters/tasca.adapter';
@@ -11,6 +11,7 @@ import { CategoriaTasca, ESTATS_TASCA, Tasca } from '../../../../models/tasca.mo
   selector: 'app-nova-tasca',
   styleUrl: './nova-tasca.component.scss',
   templateUrl: './nova-tasca.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NovaTasca {
   @Input({ required: true }) categories: CategoriaTasca[] = [];

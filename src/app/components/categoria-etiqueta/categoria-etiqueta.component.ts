@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CategoriaTasca } from '../../models/tasca.model';
 
 @Component({
@@ -6,12 +6,14 @@ import { CategoriaTasca } from '../../models/tasca.model';
   selector: 'app-categoria-etiqueta',
   styleUrl: './categoria-etiqueta.component.scss',
   templateUrl: './categoria-etiqueta.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CategoriaEtiqueta {
-  @Input({ required: true }) categoria!: CategoriaTasca;
-  @Input() prioritaria = false;
+  readonly categoria = input.required<CategoriaTasca>();
+  readonly prioritaria = input(false);
 
-  get classeCategoria(): string {
-    return 'etiqueta--' + this.categoria.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  }
+  // "Pràctica" -> "etiqueta--practica"
+  readonly classeCategoria = computed(
+    () => 'etiqueta--' + this.categoria().normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(),
+  );
 }

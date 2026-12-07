@@ -76,6 +76,7 @@ src/app/
 │   ├── tasca-detall/          /tasques/:id
 │   ├── login/                 /login
 │   └── estadistiques/         /estadistiques (lazy)
+│       └── grafic-categories/ gràfic que es carrega amb @defer
 └── features/
     └── gestio/                secció lazy i protegida
         ├── gestio.routes.ts   rutes de la secció (loadChildren)
